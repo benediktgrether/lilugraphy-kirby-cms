@@ -1,0 +1,20 @@
+title: Medien
+icon: images
+
+# Systemseite: sie ist der Speicherort der globalen Mediathek und wird über den
+# Dashboard-Reiter "Medien" gepflegt
+options:
+  changeSlug: false
+  changeStatus: false
+  changeTemplate: false
+  delete: false
+  preview: false
+
+sections:
+  files:
+    type: files
+    headline: Mediathek
+    template: media
+    layout: cards
+    size: small
+    info: "{{ file.mediaUsageLabel }}"

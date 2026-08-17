@@ -1,0 +1,12 @@
+title: Logo
+icon: image
+
+accept:
+  mime:
+    - image/svg+xml
+    - image/png
+    - image/jpeg
+    - image/webp
+
+sections:
+  metadata: sections/media-metadata

@@ -1,0 +1,57 @@
+title: Recruiting
+icon: users
+
+tabs:
+  content:
+    label: Content
+    icon: text
+
+    sections:
+      benefits:
+        type: fields
+        fields:
+          benefitsHeadline:
+            label: Überschrift Vorteile
+            type: text
+            default: Nicht einfach nur eine Website – sondern ein Bewerber-System
+
+          benefitsText:
+            label: Beschreibung
+            type: textarea
+
+          benefitsItems:
+            label: Vorteile
+            type: structure
+            fields:
+              title:
+                label: Titel
+                type: text
+
+              text:
+                label: Beschreibung
+                type: textarea
+
+      application:
+        type: fields
+        fields:
+          applicationHeadline:
+            label: Überschrift Bewerbung
+            type: text
+            default: Bewerbung in unter 60 Sekunden
+
+          applicationText:
+            label: Beschreibung
+            type: textarea
+
+  jobs:
+    label: Jobs
+    icon: briefcase
+
+    sections:
+      jobs:
+        type: pages
+        label: Stellen
+        template: job
+        sortBy: title asc
+
+  seo: tabs/seo

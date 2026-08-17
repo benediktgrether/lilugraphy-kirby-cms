@@ -1,0 +1,63 @@
+title: Article
+icon: text
+
+# Die Hauptnavigation baut sich aus listed()-Seiten auf (snippets/layout/navigation.php).
+# Ohne den Status „Veröffentlicht" bleiben nur Entwurf (nicht öffentlich) und
+# Ungelistet (öffentlich erreichbar, aber nicht in der Navigation). Die
+# Blog-Übersicht listet die Artikel selbst auf, sie brauchen die Navigation nicht.
+status:
+  draft: true
+  unlisted:
+    text: >
+      Öffentlich über die eigene URL erreichbar und in der Blog-Übersicht
+      gelistet – erscheint aber nicht in der Hauptnavigation.
+  listed: false
+
+tabs:
+  content:
+    icon: text
+    label: Article
+    columns:
+      main:
+        width: 2/3
+        sections:
+          content:
+            type: fields
+            fields:
+              excerpt:
+                label: Teaser
+                type: textarea
+                buttons: false
+                help: Kurzbeschreibung für die Blog-Übersicht und als Fallback für SEO.
+
+              # Bis Ticket 009 ein einfaches Writer-Feld. Kirby liest den alten
+              # HTML-Inhalt beim ersten Öffnen als Text-Block ein, siehe
+              # docs/decisions/009-blog-article-components.md
+              text:
+                extends: fields/components/content-blocks
+
+          localMedia:
+            type: files
+            headline: Medien dieses Artikels
+            layout: cards
+            size: small
+            empty: Keine eigenen Dateien. Hier hochgeladene Medien gehören nur zu diesem Artikel.
+            info: "{{ file.mediaUsageLabel }}"
+
+      sidebar:
+        width: 1/3
+        sections:
+          meta:
+            type: fields
+            fields:
+              date:
+                type: date
+                time: false
+                default: today
+              cover:
+                type: files
+                multiple: false
+                query: page.mediaImages
+                info: "{{ file.mediaSourceLabel }}"
+
+  seo: tabs/seo

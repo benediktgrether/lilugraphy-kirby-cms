@@ -1,0 +1,115 @@
+label: Menü
+icon: menu
+
+columns:
+  main:
+    width: 2/3
+    sections:
+      custom:
+        type: fields
+        fields:
+          navigationHeadline:
+            type: headline
+            label: Custom Navigation
+
+          navigationInfo:
+            type: info
+            theme: info
+            text: >
+              Diese Einträge werden nur ausgegeben, wenn der Modus rechts auf
+              „Custom Navigation“ steht. Im automatischen Modus baut sich die
+              Navigation weiterhin aus den veröffentlichten Seiten auf und
+              diese Liste bleibt wirkungslos – aber erhalten.
+
+          # Zwei Ebenen entstehen dadurch, dass jeder Eintrag eine eigene
+          # Structure für seine Unterpunkte mitbringt. Damit ist die Zuordnung
+          # eindeutig und die Reihenfolge je Ebene für sich sortierbar.
+          navigation:
+            label: Menüeinträge
+            type: structure
+            empty: Noch kein Menüeintrag angelegt.
+
+            columns:
+              label:
+                width: 1/3
+              link:
+                width: 1/3
+              anchor:
+                width: 1/3
+
+            fields:
+              label:
+                extends: fields/navigation/label
+
+              link:
+                extends: fields/navigation/link
+
+              anchor:
+                extends: fields/navigation/anchor
+
+              target:
+                extends: fields/navigation/target
+
+              children:
+                label: Unterpunkte
+                type: structure
+                empty: Keine Unterpunkte – dieser Eintrag steht allein in der ersten Ebene.
+
+                columns:
+                  label:
+                    width: 1/3
+                  link:
+                    width: 1/3
+                  anchor:
+                    width: 1/3
+
+                fields:
+                  label:
+                    extends: fields/navigation/label
+
+                  link:
+                    extends: fields/navigation/link
+                    help: >
+                      Unterpunkte ohne Ziel werden nicht ausgegeben – eine
+                      dritte Ebene gibt es nicht.
+
+                  anchor:
+                    extends: fields/navigation/anchor
+
+                  target:
+                    extends: fields/navigation/target
+
+  sidebar:
+    width: 1/3
+    sections:
+      mode:
+        type: fields
+        fields:
+          navigationMode:
+            label: Navigationsmodus
+            type: radio
+            default: auto
+            required: true
+            options:
+              auto: Automatisch aus Seitenstruktur
+              custom: Custom Navigation
+
+          modeInfo:
+            type: info
+            theme: none
+            text: >
+              <strong>Automatisch</strong> verwendet die veröffentlichten Seiten
+              samt ihrer Hierarchie und Sortierung. Entwürfe und ungelistete
+              Seiten erscheinen dort nicht.<br><br>
+              <strong>Custom</strong> gibt ausschließlich die Einträge aus
+              dieser Liste aus. Ist die Liste leer, hat die Website keine
+              Hauptnavigation.
+
+          draftInfo:
+            type: info
+            theme: notice
+            text: >
+              Entwürfe werden nie verlinkt, auch nicht in der Custom Navigation.
+              Ein Eintrag, der auf einen Entwurf zeigt, bleibt als Gruppe stehen,
+              solange er Unterpunkte hat – sonst entfällt er. Ungelistete Seiten
+              dürfen bewusst verlinkt werden.

@@ -1,0 +1,12 @@
+title: Favicon
+icon: star
+
+accept:
+  mime:
+    - image/svg+xml
+    - image/png
+    - image/x-icon
+    - image/vnd.microsoft.icon
+
+sections:
+  metadata: sections/media-metadata

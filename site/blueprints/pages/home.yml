@@ -1,0 +1,14 @@
+title: Home
+icon: home
+
+tabs:
+  main:
+    icon: dashboard
+    width: 2/3
+    sections:
+      content:
+        type: fields
+        fields:
+          builder:
+            extends: fields/components/page-builder
+  seo: tabs/seo

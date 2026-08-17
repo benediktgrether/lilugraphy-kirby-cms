@@ -1,0 +1,8 @@
+# pnpm führt Install-Skripte von Abhängigkeiten seit v11 nur nach ausdrücklicher
+# Freigabe aus. Ohne diesen Eintrag bricht `pnpm run build` mit
+# ERR_PNPM_IGNORED_BUILDS ab.
+#
+# esbuild ist eine Abhängigkeit von vite; sein Install-Skript verlinkt lediglich
+# das plattformspezifische Binary (@esbuild/darwin-arm64 & Co.).
+allowBuilds:
+  esbuild: true

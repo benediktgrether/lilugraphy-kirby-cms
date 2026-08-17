@@ -1,0 +1,59 @@
+title: Default Page
+
+tabs:
+  content:
+    icon: dashboard
+    label: Content
+    columns:
+      main:
+        width: 2/3
+        sections:
+          content:
+            type: fields
+            fields:
+              builder:
+                extends: fields/components/page-builder
+
+          localMedia:
+            type: files
+            headline: Medien dieser Seite
+            layout: cards
+            size: small
+            empty: Keine eigenen Dateien. Hier hochgeladene Medien gehören nur zu dieser Seite.
+            info: "{{ file.mediaUsageLabel }}"
+
+          # Unterseiten nach Status gestapelt, gleiche Gliederung wie im
+          # Dashboard-Reiter "Seiten"
+          subpagesListed:
+            type: pages
+            headline: Unterseiten – Veröffentlicht
+            status: listed
+
+          subpagesDrafts:
+            type: pages
+            headline: Unterseiten – Entwürfe
+            status: draft
+
+            # Vorlage nur fürs Anlegen einschränken, nicht fürs Auflisten:
+            # eine hierher verschobene Seite mit anderer Vorlage bliebe sonst
+            # unsichtbar
+            create: default
+
+          subpagesUnlisted:
+            type: pages
+            headline: Unterseiten – Ungelistet
+            status: unlisted
+
+      sidebar:
+        width: 1/3
+        sections:
+          settings:
+            type: fields
+            fields:
+              cover:
+                type: files
+                multiple: false
+                query: page.mediaImages
+                info: "{{ file.mediaSourceLabel }}"
+
+  seo: tabs/seo

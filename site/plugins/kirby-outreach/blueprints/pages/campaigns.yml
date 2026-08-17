@@ -1,0 +1,20 @@
+title: Campaigns
+icon: email
+
+options:
+  changeSlug: false
+  changeStatus: false
+  delete: false
+  duplicate: false
+  move: false
+
+sections:
+  campaigns:
+    type: pages
+    label: Kampagnen
+    layout: list
+    template: campaign
+    create: campaign
+    image: false
+    info: "{{ page.subject }}"
+    empty: Noch keine Kampagnen vorhanden.

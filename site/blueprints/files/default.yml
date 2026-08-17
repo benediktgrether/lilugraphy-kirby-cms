@@ -1,0 +1,15 @@
+title: Datei
+icon: file
+
+# Standard-Buttons der Datei-Ansicht plus die Aktion aus dem Media-Plugin
+buttons:
+  - open
+  - mediaPromote
+  - settings
+  - languages
+
+columns:
+  main:
+    width: 2/3
+    sections:
+      metadata: sections/media-metadata

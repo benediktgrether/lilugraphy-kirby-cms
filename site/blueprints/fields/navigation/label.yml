@@ -1,0 +1,4 @@
+label: Bezeichnung
+type: text
+required: true
+placeholder: Leistungen

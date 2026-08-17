@@ -1,0 +1,32 @@
+label: Popups
+icon: window
+
+sections:
+  popups:
+    type: pages
+    headline: Popups
+    parent: site.find("popups")
+    template: popup
+    status: all
+    layout: table
+    image: false
+    search: true
+    sortBy: priority desc
+    empty: Es wurde noch kein Popup angelegt. Neue Popups sind zunächst inaktiv.
+    columns:
+      condition:
+        label: Anzeigebedingung
+        type: text
+        value: "{{ page.popupConditionLabel }}"
+      trigger:
+        label: Trigger
+        type: text
+        value: "{{ page.popupTriggerLabel }}"
+      frequency:
+        label: Häufigkeit
+        type: text
+        value: "{{ page.popupFrequencyLabel }}"
+      priority:
+        label: Priorität
+        type: text
+        value: "{{ page.priority }}"

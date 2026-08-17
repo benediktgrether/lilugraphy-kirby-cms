@@ -1,0 +1,17 @@
+type: fields
+
+fields:
+  alt:
+    label: Alt-Text
+    type: text
+    help: Beschreibt den Bildinhalt für Screenreader und Suchmaschinen. Bei rein dekorativen Bildern leer lassen.
+
+  caption:
+    label: Titel
+    type: text
+
+  description:
+    label: Beschreibung
+    type: textarea
+    buttons: false
+    size: small

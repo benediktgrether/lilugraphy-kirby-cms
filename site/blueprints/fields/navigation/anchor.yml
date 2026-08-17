@@ -1,0 +1,17 @@
+##
+# Ergänzt das Ziel um eine Sprungmarke. Das Link-Feld kennt zwar einen
+# Anker-Typ, der springt aber immer nur innerhalb der aktuellen Seite – die
+# Kombination „andere Seite + Anker" (/leistungen#photovoltaik) gibt es dort
+# nicht. Deshalb dieses zusätzliche Feld.
+##
+label: Sprungmarke
+type: text
+icon: anchor
+placeholder: kontakt
+pattern: "[a-z0-9-]+"
+
+help: >
+  Optional, ohne <code>#</code>. Mit ausgewählter Seite entsteht daraus
+  <code>/leistungen#kontakt</code>, ohne Ziel ein Sprung innerhalb der aktuellen
+  Seite (<code>#kontakt</code>). Die IDs vergeben die Blöcke im Reiter
+  „Einstellungen“ unter „Anker-ID“.

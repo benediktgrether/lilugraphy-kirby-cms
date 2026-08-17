@@ -1,0 +1,24 @@
+##
+# Page Builder – Modulauswahl für ganze Seitensektionen.
+#
+# Bewusst ohne `fieldsets`: fehlt die Liste, bietet Kirby jeden registrierten
+# Block an – die Kern-Blöcke und alles, was ein Plugin unter `blocks/<name>`
+# mitbringt. Ein neu installiertes Block-Paket steht damit sofort im Panel zur
+# Verfügung, ohne dass hier etwas nachgetragen werden muss. Gerendert wird es
+# ebenso automatisch: `toBlocks()` in den Templates sucht das Snippet
+# `blocks/<type>` und fällt sonst auf Kirbys Kern-Snippets zurück.
+#
+# Soll ein konkretes Projekt nur bestimmte Module zulassen, hier `fieldsets:`
+# ergänzen – entweder als flache Liste oder in Gruppen:
+#
+#   fieldsets:
+#     module:
+#       label: Module
+#       type: group
+#       fieldsets:
+#         hero: blocks/hero
+#         text-block: blocks/text-block
+##
+label: Page Builder
+type: blocks
+empty: Noch kein Modul. Über „Block hinzufügen“ die Seite aufbauen.

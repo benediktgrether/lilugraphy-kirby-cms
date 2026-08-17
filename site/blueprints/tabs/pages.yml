@@ -1,0 +1,45 @@
+label: Seiten
+icon: page
+
+# Drei gestapelte Abschnitte wie die Feldgruppen einer Seite (Builder, Cover),
+# jeder in Kirbys Standard-Listenansicht.
+sections:
+  listed:
+    type: pages
+    headline: Veröffentlicht
+    status: listed
+
+    # keine Systemcontainer in der Seitenliste: "Popups" hat einen eigenen
+    # Reiter, "Leads" und "Kampagnen" gehören zum Outreach-Bereich
+    templatesIgnore:
+      - leads
+      - campaigns
+      - popups
+      - shared-media
+
+  drafts:
+    type: pages
+    headline: Entwürfe
+    status: draft
+    templatesIgnore:
+      - leads
+      - campaigns
+      - popups
+      - shared-media
+
+    # auf oberster Ebene sinnvolle Vorlagen; "job" und "article" gehören unter
+    # ihre jeweilige Elternseite
+    create:
+      - default
+      - blog
+      - recruiting
+
+  unlisted:
+    type: pages
+    headline: Ungelistet
+    status: unlisted
+    templatesIgnore:
+      - leads
+      - campaigns
+      - popups
+      - shared-media

@@ -1,0 +1,14 @@
+label: Medien
+icon: images
+
+sections:
+  library:
+    type: files
+    headline: Mediathek
+    parent: site.find("shared-media")
+    template: media
+    layout: cards
+    size: small
+    search: true
+    empty: Noch keine Medien vorhanden. Dateien hier hochladen, um sie auf beliebig vielen Seiten zu verwenden.
+    info: "{{ file.mediaUsageLabel }}"

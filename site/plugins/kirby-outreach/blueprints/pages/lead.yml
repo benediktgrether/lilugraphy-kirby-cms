@@ -1,0 +1,83 @@
+title: Lead
+icon: user
+
+status:
+  draft: Neu
+  listed: Aktiv
+  unlisted: Abgemeldet
+
+columns:
+  main:
+    width: 2/3
+    fields:
+      firstname:
+        label: Vorname
+        type: text
+        width: 1/2
+
+      lastname:
+        label: Nachname
+        type: text
+        width: 1/2
+
+      company:
+        label: Firma
+        type: text
+        width: 1/2
+
+      email:
+        label: E-Mail
+        type: email
+        required: true
+        width: 1/2
+
+      tags:
+        label: Tags
+        type: tags
+        options:
+          type: query
+          query: site.find('leads').childrenAndDrafts().pluck('tags', ',', true)
+        help: "z.B. elektriker, restaurant, handwerk"
+
+      mailText:
+        label: Individueller Mailtext
+        type: textarea
+        buttons: false
+        help: Wird im Outreach-Mailtemplate ausgegeben.
+
+      notes:
+        label: Notizen
+        type: textarea
+
+  sidebar:
+    width: 1/3
+    fields:
+      unsubscribed:
+        label: Abgemeldet
+        type: toggle
+        text:
+          - Nein
+          - Ja
+        default: false
+
+      unsubscribeToken:
+        label: Opt-out Token
+        type: text
+        readonly: true
+        help: Wird automatisch gesetzt.
+
+      unsubscribedAt:
+        label: Abgemeldet am
+        type: text
+        readonly: true
+
+      lastContactedAt:
+        label: Zuletzt kontaktiert
+        type: text
+        readonly: true
+
+      mailCount:
+        label: Anzahl versendeter Mails
+        type: number
+        default: 0
+        readonly: true

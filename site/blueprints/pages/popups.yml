@@ -1,0 +1,39 @@
+title: Popups
+icon: window
+
+# system container, managed through the dashboard tab "Popups"
+options:
+  changeSlug: false
+  changeStatus: false
+  changeTemplate: false
+  changeTitle: false
+  delete: false
+  preview: false
+
+sections:
+  popups:
+    type: pages
+    headline: Popups
+    template: popup
+    status: all
+    layout: table
+    image: false
+    sortBy: priority desc
+    empty: Es wurde noch kein Popup angelegt.
+    columns:
+      condition:
+        label: Anzeigebedingung
+        type: text
+        value: "{{ page.popupConditionLabel }}"
+      trigger:
+        label: Trigger
+        type: text
+        value: "{{ page.popupTriggerLabel }}"
+      frequency:
+        label: Häufigkeit
+        type: text
+        value: "{{ page.popupFrequencyLabel }}"
+      priority:
+        label: Priorität
+        type: text
+        value: "{{ page.priority }}"

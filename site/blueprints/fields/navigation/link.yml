@@ -1,0 +1,21 @@
+##
+# Kirbys Link-Feld ist zugleich die Typ-Auswahl: es bringt die Umschaltung
+# zwischen Seite, URL, Sprungmarke, E-Mail, Telefon und freier Eingabe mit.
+#
+# Bei „Seite" wird `page://<uuid>` gespeichert – eine Referenz auf die Seite,
+# keine feste URL. Der Eintrag bleibt damit gültig, wenn sich die URL der Seite
+# später ändert.
+##
+label: Ziel
+type: link
+
+options:
+  - page
+  - url
+  - anchor
+  - email
+  - tel
+  - custom
+
+help: >
+  Leer lassen für einen reinen Gruppen-Eintrag, der nur das Untermenü öffnet.

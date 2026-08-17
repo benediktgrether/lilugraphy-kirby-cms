@@ -1,0 +1,122 @@
+/*
+ * Popups (Ticket 005)
+ *
+ * Deliberately plain CSS instead of Tailwind utilities: the Tailwind bundle in
+ * public/assets/css is prebuilt and would not contain any new utility classes
+ * without running the vite build. This file is loaded as-is, only on pages that
+ * actually render a popup.
+ */
+
+.popup {
+    width: min(32rem, calc(100vw - 2rem));
+    max-height: calc(100vh - 4rem);
+    padding: 0;
+    border: 0;
+    border-radius: 1.5rem;
+    background: #fff;
+    color: #0f172a;
+    box-shadow: 0 25px 50px -12px rgb(15 23 42 / 0.35);
+    overflow: hidden auto;
+}
+
+.popup::backdrop {
+    background: rgb(15 23 42 / 0.55);
+}
+
+.popup:not([open]) {
+    display: none;
+}
+
+.popup__close {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+    border: 0;
+    border-radius: 9999px;
+    background: rgb(255 255 255 / 0.9);
+    color: #334155;
+    cursor: pointer;
+}
+
+.popup__close:hover,
+.popup__close:focus-visible {
+    background: #f1f5f9;
+    color: #0f172a;
+}
+
+.popup__close svg {
+    width: 1.125rem;
+    height: 1.125rem;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    fill: none;
+}
+
+.popup__image {
+    display: block;
+    width: 100%;
+    max-height: 15rem;
+    object-fit: cover;
+}
+
+.popup__body {
+    padding: 1.75rem;
+}
+
+.popup__headline {
+    margin: 0;
+    font-size: 1.5rem;
+    line-height: 1.25;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+.popup__text {
+    margin-top: 0.75rem;
+    color: #475569;
+    line-height: 1.6;
+}
+
+.popup__text > :first-child {
+    margin-top: 0;
+}
+
+.popup__text > :last-child {
+    margin-bottom: 0;
+}
+
+.popup__button {
+    display: inline-block;
+    margin-top: 1.5rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 9999px;
+    background: #0f172a;
+    color: #fff;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.popup__button:hover,
+.popup__button:focus-visible {
+    background: #334155;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .popup[open] {
+        animation: popup-in 0.25s ease-out;
+    }
+
+    @keyframes popup-in {
+        from {
+            opacity: 0;
+            transform: translateY(0.75rem);
+        }
+    }
+}

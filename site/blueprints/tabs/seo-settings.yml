@@ -1,0 +1,121 @@
+label: SEO
+icon: search
+
+columns:
+  main:
+    width: 2/3
+    sections:
+      general:
+        type: fields
+        fields:
+          generalHeadline:
+            type: headline
+            label: Allgemeine SEO-Einstellungen
+
+          seoSiteName:
+            label: Website-Name
+            type: text
+            help: Globaler Name der Webseite für SEO-Metadaten. Ohne Angabe wird der Firmenname aus den Einstellungen verwendet.
+
+          seoSiteAlternateName:
+            label: Alternativer Website-Name
+            type: text
+            placeholder: Musterfirma
+            help: Optionale Kurzform, z. B. „Musterfirma“ statt „Musterfirma Elektrotechnik GmbH“.
+
+          seoTitleTemplate:
+            label: Standard SEO-Titel
+            type: text
+            default: "%%title%% %%sep%% %%sitename%%"
+            width: 2/3
+            help: >
+              Verfügbare Variablen: <code>%%title%%</code> (Seitentitel),
+              <code>%%sitename%%</code> (Website-Name),
+              <code>%%sitename_alt%%</code> (alternativer Name),
+              <code>%%sep%%</code> (Trennzeichen).
+              Seiten mit eigenem SEO-Titel überschreiben diesen Standard.
+
+          seoTitleSeparator:
+            label: Titel-Trennzeichen
+            type: select
+            default: "|"
+            empty: false
+            width: 1/3
+            options:
+              "|": "|"
+              "-": "-"
+              "–": "–"
+              "•": "•"
+              "·": "·"
+              "/": "/"
+
+          seoDefaultDescription:
+            label: Standard Meta Description
+            type: textarea
+            buttons: false
+            size: small
+            maxlength: 160
+            counter: true
+            help: Wird verwendet, wenn eine Seite keine eigene Meta Description hat.
+
+      social:
+        type: fields
+        fields:
+          socialHeadline:
+            type: headline
+            label: Open Graph / Social Media
+
+          seoOgTitle:
+            label: Standard Social Title
+            type: text
+            help: Optional. Ohne Angabe wird der SEO-Titel verwendet.
+
+          seoOgDescription:
+            label: Standard Social Description
+            type: textarea
+            buttons: false
+            size: small
+            help: Optional. Ohne Angabe wird die Meta Description verwendet.
+
+  sidebar:
+    width: 1/3
+    sections:
+      output:
+        type: fields
+        fields:
+          outputHeadline:
+            type: headline
+            label: Ausgabe
+
+          seoOgEnabled:
+            label: Open Graph
+            type: toggle
+            default: true
+            text:
+              - Deaktiviert
+              - Aktiviert
+            help: Gibt og:title, og:description, og:image, og:url, og:type, og:site_name und og:locale im <head> aus.
+
+          seoTwitterEnabled:
+            label: X / Twitter Cards
+            type: toggle
+            default: true
+            text:
+              - Deaktiviert
+              - Aktiviert
+            help: Verwendet dieselben Daten wie Open Graph. Mit Social Image wird „summary_large_image“ genutzt.
+
+      image:
+        type: fields
+        fields:
+          seoOgImage:
+            label: Standard Open-Graph-Bild
+            type: files
+            multiple: false
+            layout: cards
+            size: small
+            uploads: og-image
+            query: site.mediaImages
+            info: "{{ file.mediaSourceLabel }}"
+            empty: Noch kein Open-Graph-Bild hinterlegt
+            help: Empfohlen 1200 × 630 px. Fallback, wenn eine Seite kein eigenes Social Image hat.

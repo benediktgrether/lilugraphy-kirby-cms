@@ -1,0 +1,112 @@
+title: Campaign
+icon: email
+
+status:
+  draft: Entwurf
+  listed: Gesendet
+
+options:
+  duplicate: false
+  changeSlug: false
+  changeStatus: true
+  delete: true
+  move: false
+
+columns:
+  main:
+    width: 2/3
+    sections:
+      content:
+        type: fields
+        fields:
+          subject:
+            label: Betreff
+            type: text
+            required: true
+            placeholder: z.B. "Kurze Frage zu Ihrer Website"
+
+          body:
+            label: E-Mail Inhalt
+            type: textarea
+            size: large
+            help: "Platzhalter: {firstname}, {lastname}, {company}"
+
+          includeOptOut:
+            label: Abmelde-Link (Opt-Out)
+            type: toggle
+            default: true
+            text:
+              - Kein Abmelde-Link
+              - Abmelde-Link am Ende einfügen
+
+      recipients_section:
+        type: fields
+        label: Empfänger
+        fields:
+          recipientMode:
+            label: Auswahl
+            type: select
+            default: all
+            options:
+              all: Alle aktiven Leads
+              by_tag: Nach Tag filtern
+              manual: Manuell auswählen
+
+          recipientTags:
+            label: Tags
+            type: tags
+            options:
+              type: query
+              query: site.find('leads').childrenAndDrafts().pluck('tags', ',', true)
+            help: Leads mit mindestens einem dieser Tags werden angeschrieben.
+            when:
+              recipientMode: by_tag
+
+          recipients:
+            label: Leads auswählen
+            type: pages
+            query: site.find('leads').childrenAndDrafts()
+            multiple: true
+            image: false
+            info: "{{ page.company }} · {{ page.email }}"
+            when:
+              recipientMode: manual
+
+      send:
+        type: send-campaign
+
+  sidebar:
+    width: 1/3
+    sections:
+      schedule:
+        type: fields
+        label: Versand-Einstellungen
+        fields:
+          scheduledAt:
+            label: Geplanter Versandzeitpunkt
+            type: date
+            time: true
+            help: Nur zur Erinnerung – der Versand wird manuell gestartet.
+
+          sendDelay:
+            label: Verzögerung zwischen E-Mails (Sekunden)
+            type: number
+            default: 3
+            min: 0
+            max: 60
+            help: "Empfehlung: 2–5 Sek. schützt vor Spam-Filtern."
+
+      stats:
+        type: fields
+        label: Statistiken
+        fields:
+          sentCount:
+            label: Versendete E-Mails
+            type: number
+            default: 0
+            readonly: true
+
+          lastSentAt:
+            label: Zuletzt gesendet
+            type: text
+            readonly: true

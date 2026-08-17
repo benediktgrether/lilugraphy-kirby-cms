@@ -1,0 +1,14 @@
+##
+# Redaktioneller Inhaltsbereich – der Fließtext-Bruder von
+# `fields/components/page-builder`.
+#
+# Ebenfalls ohne `fieldsets`, damit ein neu installiertes Block-Paket ohne
+# Nacharbeit zur Verfügung steht (siehe die Erklärung dort).
+#
+# Getrennt vom Page Builder, damit ein Projekt beide unterschiedlich
+# einschränken kann: im Artikeltext meist nur Text- und Bildmodule, im Page
+# Builder zusätzlich die grossen Sektionen wie Hero oder CTA.
+##
+label: Inhalt
+type: blocks
+empty: Noch keine Komponente. Über „Block hinzufügen“ den Inhalt aufbauen.

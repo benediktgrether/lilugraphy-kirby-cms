@@ -1,0 +1,252 @@
+title: Popup
+icon: window
+
+options:
+  changeTemplate: false
+
+# the page status is the popup status
+status:
+  draft:
+    label: Inaktiv
+    text: Das Popup wird auf der Webseite nicht ausgespielt. Die Vorschau funktioniert trotzdem.
+  listed:
+    label: Aktiv
+    text: Das Popup wird gemäß seinen Anzeigebedingungen ausgespielt.
+
+tabs:
+  content:
+    label: Inhalt
+    icon: text
+
+    columns:
+      main:
+        width: 2/3
+        sections:
+          content:
+            type: fields
+            fields:
+              headline:
+                label: Überschrift
+                type: text
+
+              text:
+                label: Text
+                type: writer
+
+              buttonHeadline:
+                type: headline
+                label: Button
+
+              buttonLabel:
+                label: Beschriftung
+                type: text
+                width: 1/2
+                placeholder: Jetzt Angebot sichern
+
+              buttonTarget:
+                label: In neuem Tab öffnen
+                type: toggle
+                width: 1/2
+                text:
+                  - Nein
+                  - Ja
+
+              buttonLink:
+                label: Ziel
+                type: link
+
+      sidebar:
+        width: 1/3
+        sections:
+          media:
+            type: fields
+            fields:
+              # not called "image": Page::image() is a core method and would
+              # shadow the content field
+              popupImage:
+                label: Bild
+                type: files
+                multiple: false
+                layout: cards
+                size: small
+                query: page.mediaImages
+                info: "{{ file.mediaSourceLabel }}"
+                empty: Noch kein Bild hinterlegt
+                help: Wird oberhalb der Überschrift angezeigt.
+
+          preview:
+            type: fields
+            fields:
+              previewInfo:
+                type: info
+                theme: info
+                text: >
+                  Über den „Öffnen“-Button oben rechts lässt sich das Popup in
+                  einer Vorschau prüfen – auch solange es inaktiv ist.
+
+  display:
+    label: Anzeige
+    icon: preview
+
+    columns:
+      main:
+        width: 2/3
+        sections:
+          conditions:
+            type: fields
+            fields:
+              conditionsHeadline:
+                type: headline
+                label: Anzeigebedingungen
+
+              displayMode:
+                label: Anzeigen auf
+                type: select
+                required: true
+                default: all
+                empty: false
+                options:
+                  all: Gesamte Webseite
+                  selected: Nur ausgewählten Seiten
+
+              includePages:
+                label: Ausgewählte Seiten
+                type: pages
+                multiple: true
+                query: site.popupTargetPages
+                when:
+                  displayMode: selected
+                help: Das Popup erscheint ausschließlich auf diesen Seiten.
+
+              excludePages:
+                label: Ausgeschlossene Seiten
+                type: pages
+                multiple: true
+                query: site.popupTargetPages
+                help: Auf diesen Seiten erscheint das Popup nie – Ausschlüsse haben Vorrang.
+
+          trigger:
+            type: fields
+            fields:
+              triggerHeadline:
+                type: headline
+                label: Trigger
+
+              trigger:
+                label: Öffnen
+                type: select
+                required: true
+                default: load
+                empty: false
+                options:
+                  load: Beim Laden der Seite
+                  scroll: Nach Scrollen
+                  exit: Exit Intent
+
+              triggerDelay:
+                label: Verzögerung (Sekunden)
+                type: number
+                default: 0
+                min: 0
+                max: 600
+                step: 1
+                width: 1/2
+                when:
+                  trigger: load
+
+              triggerScroll:
+                label: Scrolltiefe (%)
+                type: number
+                default: 50
+                min: 1
+                max: 100
+                step: 1
+                width: 1/2
+                when:
+                  trigger: scroll
+
+              triggerExitInfo:
+                type: info
+                theme: none
+                when:
+                  trigger: exit
+                text: >
+                  Exit Intent wird nur auf Geräten mit Mauszeiger ausgewertet.
+                  Auf Touch-Geräten bleibt das Popup geschlossen.
+
+      sidebar:
+        width: 1/3
+        sections:
+          behaviour:
+            type: fields
+            fields:
+              behaviourHeadline:
+                type: headline
+                label: Verhalten
+
+              frequency:
+                label: Häufigkeit
+                type: select
+                required: true
+                default: session
+                empty: false
+                options:
+                  always: Bei jedem Besuch
+                  session: Einmal pro Session
+                  day: Einmal pro Tag
+                  days: Einmal in X Tagen
+                  once: Nur einmal
+
+              frequencyDays:
+                label: Anzahl Tage
+                type: number
+                default: 30
+                min: 1
+                max: 3650
+                step: 1
+                when:
+                  frequency: days
+
+              priority:
+                label: Priorität
+                type: number
+                default: 10
+                min: 0
+                step: 1
+                help: Erfüllen mehrere Popups die Bedingungen, wird das mit der höheren Priorität geöffnet.
+
+              closeOnBackdrop:
+                label: Schließen per Klick außerhalb
+                type: toggle
+                default: true
+                text:
+                  - Nein
+                  - Ja
+
+              closeOnEscape:
+                label: Schließen per Escape
+                type: toggle
+                default: true
+                text:
+                  - Nein
+                  - Ja
+
+          consent:
+            type: fields
+            fields:
+              consentCategory:
+                label: Consent-Kategorie
+                type: select
+                required: true
+                default: necessary
+                empty: false
+                options:
+                  necessary: Technisch notwendig
+                  functionality: Funktionalität
+                  experience: Erfahrung / Externe Inhalte
+                  measurement: Analyse & Messung
+                  marketing: Marketing & Werbung
+                help: >
+                  Popups mit einer anderen Kategorie als „technisch notwendig“
+                  werden erst nach Zustimmung des Besuchers geöffnet und nur
+                  ausgeliefert, wenn die Kategorie im Reiter „Tracking“ aktiv ist.

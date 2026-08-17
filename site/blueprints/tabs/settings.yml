@@ -1,0 +1,157 @@
+label: Einstellungen
+icon: settings
+
+columns:
+  main:
+    width: 2/3
+    sections:
+      company:
+        type: fields
+        fields:
+          companyHeadline:
+            type: headline
+            label: Firmendaten
+
+          companyName:
+            label: Firmenname
+            type: text
+            icon: home
+
+          companyPhone:
+            label: Telefonnummer
+            type: tel
+            width: 1/2
+
+          companyEmail:
+            label: E-Mail-Adresse
+            type: email
+            width: 1/2
+
+          addressHeadline:
+            type: headline
+            label: Adresse
+
+          companyStreet:
+            label: Straße und Hausnummer
+            type: text
+            width: 1/1
+
+          companyZip:
+            label: PLZ
+            type: text
+            width: 1/4
+
+          companyCity:
+            label: Ort
+            type: text
+            width: 1/2
+
+          companyCountry:
+            label: Land
+            type: text
+            width: 1/4
+
+      profiles:
+        type: fields
+        fields:
+          profilesHeadline:
+            type: headline
+            label: Social-Media-Profile
+
+          profilesInfo:
+            type: info
+            theme: info
+            text: >
+              Die Profile werden zusammen mit Firmenname, Logo und Adresse als
+              strukturierte Daten (schema.org Organization) im
+              <code>&lt;head&gt;</code> ausgegeben.
+
+          # Feldname bleibt "seoSocialProfiles": er beschreibt die
+          # Verwendung der Daten und ein Umbenennen würde bereits
+          # gepflegte Inhalte verwaisen lassen.
+          seoSocialProfiles:
+            label: Profile
+            type: structure
+            empty: Es sind noch keine Profile hinterlegt.
+            columns:
+              network:
+                width: 1/3
+              url:
+                width: 2/3
+            fields:
+              network:
+                label: Netzwerk
+                type: select
+                required: true
+                default: facebook
+                empty: false
+                options:
+                  facebook: Facebook
+                  instagram: Instagram
+                  linkedin: LinkedIn
+                  youtube: YouTube
+                  x: X (Twitter)
+                  tiktok: TikTok
+                  other: Weiteres Profil
+              url:
+                label: Profil-URL
+                type: url
+                required: true
+
+      footer:
+        type: fields
+        fields:
+          footerNavigation:
+            label: Footer-Navigation
+            type: structure
+            empty: Es sind noch keine Footer-Links vorhanden.
+            columns:
+              label:
+                width: 1/2
+              link:
+                width: 1/2
+            fields:
+              label:
+                label: Beschriftung
+                type: text
+                required: true
+              link:
+                label: Ziel
+                type: link
+                required: true
+              target:
+                label: In neuem Tab öffnen
+                type: toggle
+                text:
+                  - Nein
+                  - Ja
+
+  sidebar:
+    width: 1/3
+    sections:
+      branding:
+        type: fields
+        fields:
+          logo:
+            label: Logo
+            type: files
+            multiple: false
+            layout: cards
+            size: small
+            uploads: logo
+            query: site.mediaImages
+            info: "{{ file.mediaSourceLabel }}"
+            empty: Noch kein Logo hinterlegt
+            help: SVG, PNG, JPG oder WebP. Wird in der Kopfzeile anstelle des Firmennamens angezeigt.
+
+          favicon:
+            label: Favicon
+            type: files
+            multiple: false
+            layout: cards
+            size: small
+            uploads: favicon
+            query: site.mediaImages
+            info: "{{ file.mediaSourceLabel }}"
+            empty: Noch kein Favicon hinterlegt
+            help: Quadratisch, mindestens 180 × 180 px. SVG, PNG oder ICO.

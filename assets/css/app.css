@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+/*
+ * Tailwind scannt nur, was hier angemeldet ist. Ohne diese Zeile fliegen alle
+ * Utilities aus dem Build, die ausschließlich in Plugin-Snippets vorkommen –
+ * ein frisch installiertes Block-Paket käme unformatiert an.
+ *
+ * Bewusst über alle Plugins statt über ein bestimmtes: so greift es für jedes
+ * Paket, das später dazukommt, ohne Änderung an dieser Datei.
+ */
+@source "../../site/plugins/**/*.php";
+
+/*
+ * Bringt ein Block-Paket eigene Component-Klassen und Design-Tokens mit, hier
+ * importieren – vor dem @theme-Block, damit gleichnamige Projektwerte gewinnen:
+ *
+ *   @import "../../site/plugins/<paket>/assets/css/<datei>.css";
+ */
+
+@theme {
+  --color-brand: #111827;
+  --color-brand-soft: #f3f4f6;
+  --color-accent: #0f766e;
+}
+
+@layer base {
+  body {
+    @apply bg-white text-slate-900 antialiased;
+  }
+
+  h1 {
+    @apply text-4xl font-semibold tracking-tight md:text-6xl;
+  }
+
+  h2 {
+    @apply text-3xl font-semibold tracking-tight md:text-4xl;
+  }
+
+  p {
+    @apply leading-7;
+  }
+}
+
+@layer components {
+  .container-site {
+    @apply mx-auto w-full max-w-7xl px-4 md:px-6;
+  }
+
+  .btn {
+    @apply inline-flex items-center bg-slate-900 text-sm font-medium text-white transition hover:opacity-90 px-8 py-4;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center border border-slate-300 text-sm font-medium text-slate-900 transition hover:bg-slate-50 px-8 py-4;
+  }
+
+  /*
+   * Fließtext aus dem Writer-Feld. Tailwinds Preflight entfernt Listenpunkte
+   * und Heading-Größen, deshalb werden sie hier wieder gesetzt – sonst hätte
+   * eine Aufzählung im Artikel weder Punkte noch Einzug.
+   */
+  .prose-kirby {
+    @apply break-words;
+  }
+
+  .prose-kirby p + p {
+    @apply mt-4;
+  }
+
+  .prose-kirby :is(h2, h3, h4) {
+    @apply mt-10 mb-3 font-semibold tracking-tight first:mt-0;
+  }
+
+  .prose-kirby h2 {
+    @apply text-2xl md:text-3xl;
+  }
+
+  .prose-kirby h3 {
+    @apply text-xl md:text-2xl;
+  }
+
+  .prose-kirby h4 {
+    @apply text-lg md:text-xl;
+  }
+
+  .prose-kirby :is(ul, ol) {
+    @apply mt-4 space-y-2 pl-6;
+  }
+
+  .prose-kirby ul {
+    @apply list-disc;
+  }
+
+  .prose-kirby ol {
+    @apply list-decimal;
+  }
+
+  .prose-kirby :is(ul, ol) :is(ul, ol) {
+    @apply mt-2;
+  }
+
+  /* Lange URLs als Linktext dürfen die Textspalte nicht sprengen */
+  .prose-kirby a {
+    @apply break-words underline underline-offset-2 hover:no-underline;
+  }
+
+  .prose-kirby :is(strong, b) {
+    @apply font-semibold;
+  }
+
+  .prose-kirby :is(em, i) {
+    @apply italic;
+  }
+
+  .prose-kirby code {
+    @apply rounded bg-slate-100 px-1.5 py-0.5 text-sm;
+  }
+}

@@ -1,0 +1,10 @@
+title: Dashboard
+
+tabs:
+  pages: tabs/pages
+  menu: tabs/menu
+  media: tabs/media
+  settings: tabs/settings
+  tracking: tabs/tracking
+  seo: tabs/seo-settings
+  popups: tabs/popups

@@ -1,0 +1,24 @@
+title: Blog
+icon: book
+
+tabs:
+  content:
+    label: Blog
+    icon: book
+    sections:
+      fields:
+        type: fields
+        fields:
+          intro:
+            type: writer
+      articles:
+        headline: Articles
+        type: pages
+        template: article
+        layout: table
+
+        # Ungelistete Seiten haben keine Sortiernummer, sonst wäre die
+        # Reihenfolge hier die des Ordnernamens
+        sortBy: date desc
+
+  seo: tabs/seo

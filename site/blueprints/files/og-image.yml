@@ -1,0 +1,11 @@
+title: Open-Graph-Bild
+icon: share
+
+accept:
+  mime:
+    - image/jpeg
+    - image/png
+    - image/webp
+
+sections:
+  metadata: sections/media-metadata

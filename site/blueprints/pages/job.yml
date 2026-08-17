@@ -1,0 +1,64 @@
+title: Job
+icon: briefcase
+
+# Wie beim Artikel: kein „Veröffentlicht", damit einzelne Stellen nicht in der
+# Hauptnavigation auftauchen. Die Jobs-Seite listet sie selbst auf.
+status:
+  draft: true
+  unlisted:
+    text: >
+      Öffentlich über die eigene URL erreichbar und auf der Jobs-Seite
+      gelistet – erscheint aber nicht in der Hauptnavigation.
+  listed: false
+
+tabs:
+  content:
+    label: Stelle
+    icon: briefcase
+    sections:
+      content:
+        type: fields
+        fields:
+          title:
+            label: Stellenbezeichnung
+            type: text
+
+          location:
+            label: Standort
+            type: select
+            options:
+              Achern: Achern
+              Offenburg: Offenburg
+
+          department:
+            label: Bereich
+            type: select
+            options:
+              Montage: Montage
+              Büro: Büro
+              Ausbildung: Ausbildung
+
+          type:
+            label: Anstellung
+            type: select
+            options:
+              Vollzeit: Vollzeit
+              Ausbildung: Ausbildung
+
+          benefits:
+            label: Das bieten wir
+            type: structure
+            fields:
+              text:
+                label: Vorteil
+                type: text
+
+          tasks:
+            label: Aufgaben
+            type: structure
+            fields:
+              text:
+                label: Aufgabe
+                type: text
+
+  seo: tabs/seo

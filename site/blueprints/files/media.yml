@@ -1,0 +1,31 @@
+title: Mediathek-Datei
+icon: images
+
+accept:
+  mime:
+    - image/jpeg
+    - image/png
+    - image/webp
+    - image/svg+xml
+    - application/pdf
+    # nur Formate, die alle Browser ohne Plugin abspielen (kein .mov/.avi)
+    - video/mp4
+    - video/webm
+
+columns:
+  main:
+    width: 2/3
+    sections:
+      metadata: sections/media-metadata
+
+  sidebar:
+    width: 1/3
+    sections:
+      usage:
+        type: fields
+        fields:
+          usageInfo:
+            label: Verwendung
+            type: info
+            theme: info
+            text: "{{ file.mediaUsageLabel }}"

@@ -1,0 +1,5 @@
+label: In neuem Tab öffnen
+type: toggle
+text:
+  - Nein
+  - Ja

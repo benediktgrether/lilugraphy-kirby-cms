@@ -1,0 +1,118 @@
+label: SEO
+icon: search
+
+columns:
+  main:
+    width: 2/3
+    sections:
+      search:
+        type: fields
+        fields:
+          searchHeadline:
+            type: headline
+            label: Suchmaschinen
+
+          searchInfo:
+            type: info
+            theme: info
+            text: >
+              Leere Felder verwenden automatisch die globalen Vorgaben aus dem
+              Dashboard-Reiter „SEO“. Ein individueller Wert gilt nur für diese
+              Seite und lässt sich jederzeit wieder leeren.
+
+          seoTitle:
+            extends: fields/seo/seo-title
+
+          seoDescription:
+            extends: fields/seo/seo-description
+
+      social:
+        type: fields
+        fields:
+          socialHeadline:
+            type: headline
+            label: Social Media
+
+          socialTitle:
+            label: Social Title
+            type: text
+            help: Ohne Angabe wird der SEO-Titel verwendet.
+
+          socialDescription:
+            label: Social Description
+            type: textarea
+            buttons: false
+            size: small
+            help: Ohne Angabe wird die Meta Description verwendet.
+
+          socialImage:
+            label: Social Image
+            type: files
+            multiple: false
+            layout: cards
+            size: small
+            uploads: og-image
+            query: page.mediaImages
+            info: "{{ file.mediaSourceLabel }}"
+            empty: Kein eigenes Social Image – es greift das globale Bild
+            help: Empfohlen 1200 × 630 px.
+
+      advanced:
+        type: fields
+        fields:
+          advancedHeadline:
+            type: headline
+            label: Erweitert
+
+          canonicalUrl:
+            label: Canonical URL
+            type: url
+            placeholder: https://example.de/leistungen/photovoltaik
+            help: Ohne Angabe wird die tatsächliche URL dieser Seite verwendet.
+
+          robotsIndex:
+            label: Suchmaschinen erlauben
+            type: select
+            width: 1/2
+            default: default
+            empty: false
+            options:
+              default: Standard verwenden
+              index: Index
+              noindex: Noindex
+
+          robotsFollow:
+            label: Links folgen
+            type: select
+            width: 1/2
+            default: default
+            empty: false
+            options:
+              default: Standard verwenden
+              follow: Follow
+              nofollow: Nofollow
+
+          robotsInfo:
+            type: info
+            theme: none
+            text: >
+              Entwürfe werden unabhängig von dieser Einstellung immer mit
+              <code>noindex, nofollow</code> ausgeliefert, da sie öffentlich
+              nicht erreichbar sind.
+
+  sidebar:
+    width: 1/3
+    sections:
+      previews:
+        type: fields
+        fields:
+          searchPreview:
+            type: seoPreview
+            variant: search
+            label: Suchmaschinen-Vorschau
+
+          socialPreview:
+            type: seoPreview
+            variant: social
+            label: Social-Media-Vorschau
+            help: Verwendet die aktuell wirksamen Werte inklusive Fallbacks.

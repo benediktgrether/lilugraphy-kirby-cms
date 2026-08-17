@@ -1,0 +1,36 @@
+title: Leads
+icon: users
+
+options:
+  changeSlug: false
+  changeStatus: false
+  delete: false
+  duplicate: false
+  move: false
+
+sections:
+  drafts:
+    label: Neue Leads
+    type: pages
+    status: draft
+    template: lead
+    create: lead
+    image: false
+    info: "{{ page.company }} · {{ page.email }}{{ page.tags.isNotEmpty ? ' · ' + page.tags : '' }}"
+
+  listed:
+    label: Aktive Leads
+    type: pages
+    status: listed
+    template: lead
+    create: lead
+    image: false
+    info: "{{ page.company }} · {{ page.email }}{{ page.tags.isNotEmpty ? ' · ' + page.tags : '' }}"
+
+  unlisted:
+    label: Abgemeldet
+    type: pages
+    status: unlisted
+    template: lead
+    image: false
+    info: "{{ page.company }} · {{ page.email }}{{ page.tags.isNotEmpty ? ' · ' + page.tags : '' }}"
